@@ -15,7 +15,9 @@ class Settings(BaseSettings):
     admin_token_hours: int = 8
 
     # comma-separated list, e.g. "http://localhost:5173,https://notes.vercel.app"
-    allowed_origins: str = "http://localhost:5173"
+    allowed_origins: str = "http://localhost:5173,http://localhost:8080"
+    # also accept the Vercel production URL and its preview deployments
+    allowed_origin_regex: str = r"https://note-app[a-z0-9-]*\.vercel\.app"
 
     max_file_mb: int = 10
     signed_url_seconds: int = 60

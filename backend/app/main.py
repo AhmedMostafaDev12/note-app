@@ -18,6 +18,7 @@ app = FastAPI(title="Student Notes Hub API", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.origins,
+    allow_origin_regex=settings.allowed_origin_regex or None,
     allow_methods=["*"],
     allow_headers=["*"],
 )
